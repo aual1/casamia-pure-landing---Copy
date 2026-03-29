@@ -1,14 +1,71 @@
+/* eslint-disable react/no-unescaped-entities */
 'use client'
 
+import { useState } from 'react'
 import { motion } from 'framer-motion'
-import { Sparkles, Home, CheckCircle2, Lock, BrainCircuit, Wallet, ShieldCheck, Mail } from 'lucide-react'
+import { Sparkles, Home, CheckCircle2, Lock, BrainCircuit, Wallet, ShieldCheck, Mail, ChevronDown } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Badge } from '@/components/ui/badge'
 import { Card } from '@/components/ui/card'
 import Link from 'next/link'
 
+const faqs = [
+    {
+        q: "Come è possibile che il servizio sia a zero provvigioni?",
+        a: "Casamia nasce proprio per eliminare gli enormi costi di intermediazione delle agenzie tradizionali. Offriamo una piattaforma tecnologica avanzata guidata dall'AI, automatizzando i processi burocratici per farti risparmiare migliaia di euro."
+    },
+    {
+        q: "Com'è garantita la sicurezza per compratori e venditori?",
+        a: "Assolutamente garantita. Il nostro sistema di Intelligenza Artificiale verifica i documenti (visure, planimetrie, identità SPID) interrogando database ufficiali per offrirti compravendite limpide, sicure e connettendoti a veri professionisti (Notai, ecc.) per l'atto finale."
+    },
+    {
+        q: "L'assistente Casabot è disponibile 24 ore su 24?",
+        a: "Sì, Casabot non dorme mai. Sa rispondere immediatamente su tutte le caratteristiche tecniche, strutturali ed energetiche dell'immobile, e prenota le visite in autonomia incrociando le tue agende personali."
+    },
+    {
+        q: "Ho bisogno di essere esperto per usare Casamia?",
+        a: "Assolutamente no. Casabot ti guida passo per passo in modo semplice e conversazionale, come parlare con un amico esperto. Non è richiesta nessuna conoscenza tecnica o legale."
+    }
+]
+
+function FaqAccordion() {
+    const [openIndex, setOpenIndex] = useState<number | null>(null)
+
+    return (
+        <div className="w-full space-y-4">
+            {faqs.map((faq, i) => (
+                <div
+                    key={i}
+                    className="border border-white/10 bg-white/5 px-6 rounded-2xl backdrop-blur-sm overflow-hidden"
+                >
+                    <button
+                        onClick={() => setOpenIndex(openIndex === i ? null : i)}
+                        className="w-full flex items-center justify-between py-6 text-left gap-4 group"
+                    >
+                        <span className="text-lg font-semibold text-white group-hover:text-primary transition-colors">
+                            {faq.q}
+                        </span>
+                        <ChevronDown
+                            className={`w-5 h-5 text-white/50 shrink-0 transition-transform duration-300 ${openIndex === i ? 'rotate-180 text-primary' : ''}`}
+                        />
+                    </button>
+                    <div
+                        className={`grid transition-all duration-300 ease-in-out ${openIndex === i ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'}`}
+                    >
+                        <div className="overflow-hidden">
+                            <p className="text-white/60 text-base leading-relaxed pb-6">
+                                {faq.a}
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            ))}
+        </div>
+    )
+}
+
 export default function LandingPage() {
-    const fadeUp = {
+    const fadeUp: any = {
         hidden: { opacity: 0, y: 30 },
         visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: "easeOut" } }
     }
@@ -69,10 +126,8 @@ export default function LandingPage() {
                             initial="hidden" animate="visible" variants={fadeUp} transition={{ delay: 0.3 }}
                             className="max-w-md mx-auto relative mt-4"
                         >
-                            <Link href="mailto:casamia@casamia.it">
-                                <Button
-                                    className="rounded-full h-14 px-10 bg-primary hover:bg-primary/90 text-primary-foreground font-semibold shadow-lg text-lg"
-                                >
+                            <Link href="mailto:myhousecasamia@gmail.com">
+                                <Button className="rounded-full h-14 px-10 bg-primary hover:bg-primary/90 text-primary-foreground font-semibold shadow-lg text-lg">
                                     <Mail className="w-5 h-5 mr-2" /> Contattaci
                                 </Button>
                             </Link>
@@ -161,7 +216,6 @@ export default function LandingPage() {
                         <div className="flex-1 w-full relative">
                             <div className="absolute inset-0 bg-primary/20 blur-[100px] rounded-full" />
                             <Card className="relative bg-[#0F172A] border-white/10 shadow-2xl overflow-hidden p-6 md:p-8 rounded-[2rem]">
-                                {/* Chat Interface Mockup */}
                                 <div className="flex flex-col gap-4">
                                     <div className="flex justify-end">
                                         <div className="bg-primary text-primary-foreground px-4 py-3 rounded-2xl rounded-tr-sm max-w-[80%] text-sm">
@@ -183,16 +237,25 @@ export default function LandingPage() {
                     </div>
                 </section>
 
+                {/* FAQ Section */}
+                <section className="py-24 px-4 relative z-10 border-t border-white/5">
+                    <div className="max-w-4xl mx-auto">
+                        <div className="text-center mb-16">
+                            <h2 className="text-3xl md:text-5xl font-bold text-white mb-6">Domande Frequenti</h2>
+                            <p className="text-xl text-white/60">Tutto quello che c&apos;è da sapere su Casamia.</p>
+                        </div>
+                        <FaqAccordion />
+                    </div>
+                </section>
+
                 {/* Bottom CTA */}
                 <section className="py-24 px-4 relative z-10 border-t border-white/5">
                     <div className="max-w-3xl mx-auto text-center">
                         <h2 className="text-3xl md:text-5xl font-bold text-white mb-6">A breve la piattaforma sarà live.<br />Iscriviti adesso e approfitta dei vantaggi</h2>
-                        <p className="text-white/60 mb-10 text-lg">Aiutaci a trasformare un settore fermo agli anni '90. I primi iscritti avranno accesso prioritario alle funzionalità premium.</p>
+                        <p className="text-white/60 mb-10 text-lg">Aiutaci a trasformare un settore fermo agli anni &apos;90. I primi iscritti avranno accesso prioritario alle funzionalità premium.</p>
 
-                        <Link href="mailto:casamia@casamia.it">
-                            <Button
-                                className="h-14 px-10 rounded-full text-lg shadow-xl shadow-primary/25 bg-white text-black hover:bg-neutral-200"
-                            >
+                        <Link href="mailto:myhousecasamia@gmail.com">
+                            <Button className="h-14 px-10 rounded-full text-lg shadow-xl shadow-primary/25 bg-white text-black hover:bg-neutral-200">
                                 <Mail className="w-5 h-5 mr-2" /> Contattaci
                             </Button>
                         </Link>
